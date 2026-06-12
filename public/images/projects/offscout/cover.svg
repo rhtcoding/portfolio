@@ -1,0 +1,36 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OffScout cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0b0b12"/>
+      <stop offset="1" stop-color="#0e1320"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="0" cy="0" r="1" gradientTransform="translate(300 200) rotate(45) scale(360)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4f8cff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#4f8cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="0" cy="0" r="1" gradientTransform="translate(950 520) rotate(45) scale(380)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8b7bff" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#8b7bff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#orb1)"/>
+  <rect width="1200" height="675" fill="url(#orb2)"/>
+
+  <!-- capture card motif -->
+  <g transform="translate(470 220)" stroke="#ffffff" stroke-opacity="0.18" fill="none">
+    <rect x="0" y="40" width="260" height="160" rx="14" fill="#ffffff" fill-opacity="0.03"/>
+    <rect x="22" y="64" width="120" height="12" rx="6" fill="#4f8cff" fill-opacity="0.55" stroke="none"/>
+    <rect x="22" y="92" width="200" height="8" rx="4" fill="#ffffff" fill-opacity="0.15" stroke="none"/>
+    <rect x="22" y="110" width="170" height="8" rx="4" fill="#ffffff" fill-opacity="0.12" stroke="none"/>
+    <circle cx="200" cy="160" r="18" fill="#8b7bff" fill-opacity="0.5" stroke="none"/>
+  </g>
+
+  <text x="600" y="470" text-anchor="middle" font-family="ui-monospace, monospace" font-size="22" letter-spacing="8" fill="#ffffff" fill-opacity="0.55">OFFSCOUT</text>
+  <text x="600" y="505" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#ffffff" fill-opacity="0.3">capture · enrich · follow up</text>
+</svg>

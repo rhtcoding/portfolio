@@ -1,0 +1,9 @@
+/
+ /projects
+ /projects/offscout
+ /projects/studygram
+ /projects/planpilot
+ /projects/aerocart
+ /writing
+ /about
+ /resume

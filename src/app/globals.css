@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens — dark but VIBRANT. Glow, not gloom.                */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-bg: #0b0b18;
+  --color-surface: #131325;
+  --color-surface-2: #1b1b33;
+  --color-border: rgba(167, 139, 250, 0.14);
+  --color-border-strong: rgba(167, 139, 250, 0.32);
+
+  --color-fg: #f5f4ff;
+  --color-muted: #a8a6c8;
+  --color-faint: #6e6c92;
+
+  --color-accent-blue: #5b9dff;
+  --color-accent-violet: #a78bfa;
+  --color-accent-pink: #f472b6;
+  --color-accent-cyan: #22d3ee;
+  --color-accent-amber: #fbbf24;
+
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                              */
+/* ------------------------------------------------------------------ */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Aurora wash + tinted grid, layered behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(91, 157, 255, 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 85% 15%, rgba(167, 139, 250, 0.14), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 50% 110%, rgba(244, 114, 182, 0.1), transparent 60%);
+  pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, rgba(167, 139, 250, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 100% 70% at 50% 0%, #000 30%, transparent 100%);
+  pointer-events: none;
+}
+
+::selection {
+  background: rgba(167, 139, 250, 0.4);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-violet);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #2c2c4d;
+  border-radius: 999px;
+  border: 2px solid var(--color-bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d3d68;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Utilities                                                         */
+/* ------------------------------------------------------------------ */
+
+/* Gradient headline text */
+.text-gradient {
+  background: linear-gradient(
+    100deg,
+    #5b9dff 0%,
+    #a78bfa 35%,
+    #f472b6 70%,
+    #fbbf24 100%
+  );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-drift 8s ease-in-out infinite alternate;
+}
+
+@keyframes gradient-drift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+/* Glowing card edge on hover */
+.card-glow {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.card-glow:hover {
+  box-shadow:
+    0 0 0 1px rgba(167, 139, 250, 0.25),
+    0 12px 48px -12px rgba(91, 157, 255, 0.35),
+    0 4px 24px -8px rgba(244, 114, 182, 0.2);
+  transform: translateY(-3px);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Party mode — unlocked via Konami code 🎉                          */
+/*  Hue-rotate only decorative layers: filtering <html>/<body> would  */
+/*  turn them into containing blocks and break position:fixed.        */
+/* ------------------------------------------------------------------ */
+.party-mode body::before,
+.party-mode body::after,
+.party-mode [data-orb],
+.party-mode .text-gradient,
+.party-mode .card-glow {
+  animation: party-hue 2.5s linear infinite;
+}
+
+/* Keep the gradient text's own drift running alongside the hue spin */
+.party-mode .text-gradient {
+  animation:
+    gradient-drift 8s ease-in-out infinite alternate,
+    party-hue 2.5s linear infinite;
+}
+
+@keyframes party-hue {
+  from {
+    filter: hue-rotate(0deg);
+  }
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reduced motion — kill all animation, reveal everything            */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
