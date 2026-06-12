@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = "https://rohitaromal.com";
+const siteUrl = "https://csportfolio-three.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
